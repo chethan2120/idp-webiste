@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (docs/05) ---------- */
+@theme {
+  --color-ink: #151713;
+  --color-ink-2: #242721;
+  --color-ink-3: #31352d;
+  --color-ivory: #f1f0e9;
+  --color-ivory-2: #e7e6dd;
+  --color-ivory-3: #d6d5ca;
+  --color-lime: #b8d82e;
+  --color-lime-2: #cbe655;
+  --color-lime-ink: #1a1f05;
+  --color-mute-d: #a3a69b;
+  --color-mute-l: #55594f;
+  --color-wa: #25d366;
+  --color-error: #c2410c;
+  --color-error-d: #fb923c;
+
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --radius-card: 10px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-y: clamp(4rem, 9vw, 7.5rem);
+  --header-h: 72px;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-lime-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+.on-ivory :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* ---------- Layout helpers ---------- */
+@utility container-x {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* ---------- Type scale ---------- */
+@utility t-display {
+  font-size: clamp(2.6rem, 0.9rem + 6.6vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+@utility t-h2 {
+  font-size: clamp(2.15rem, 1rem + 4.3vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+@utility t-h3 {
+  font-size: clamp(1.35rem, 1rem + 1.1vw, 1.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+@utility t-lead {
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.55;
+}
+@utility t-label {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility t-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Italic serif accent line */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* ---------- Film grain ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Motion: pre-hide only when JS + motion allowed ---------- */
+html.js-motion [data-reveal] {
+  opacity: 0;
+}
+html.js-motion [data-split] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Form controls (layered so utilities can override) ---------- */
+@layer components {
+.field-input {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 8px;
+  border: 1px solid var(--field-line, rgba(241, 240, 233, 0.2));
+  background: var(--field-bg, rgba(241, 240, 233, 0.04));
+  padding: 0.75rem 0.95rem;
+  font-size: 1rem;
+  color: inherit;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.field-input::placeholder {
+  color: var(--field-ph, rgba(241, 240, 233, 0.4));
+}
+.field-input:hover {
+  border-color: var(--field-line-hover, rgba(241, 240, 233, 0.38));
+}
+.field-input:focus {
+  outline: none;
+  border-color: var(--color-lime);
+  box-shadow: 0 0 0 3px rgba(184, 216, 46, 0.25);
+}
+.field-input[aria-invalid="true"] {
+  border-color: var(--field-err, var(--color-error-d));
+}
+.field-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+select.field-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23a3a69b' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.25rem;
+}
+select.field-input option {
+  color: #151713;
+}
+.on-ivory {
+  --field-line: rgba(21, 23, 19, 0.22);
+  --field-line-hover: rgba(21, 23, 19, 0.45);
+  --field-bg: #fff;
+  --field-ph: rgba(21, 23, 19, 0.42);
+  --field-err: var(--color-error);
+}
+.on-ivory .field-input:focus {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(21, 23, 19, 0.12);
+}
+
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+.field-error { color: var(--color-error-d); }
+.on-ivory .field-error { color: var(--color-error); }
+
+/* =====================================================================
+   Immersive layer (HUD, glass bevel, grain, story stage)
+   ===================================================================== */
+:root {
+  --hud-fg: #f1f0e9;
+  --hud-glass: rgba(255, 255, 255, 0.08);
+  --hud-tick: rgba(241, 240, 233, 0.45);
+}
+[data-hud-theme="light"] {
+  --hud-fg: #151713;
+  --hud-glass: rgba(255, 255, 255, 0.45);
+  --hud-tick: rgba(21, 23, 19, 0.4);
+}
+
+/* Raised glass lozenge: light catches top-left. */
+.glass {
+  background: var(--hud-glass);
+  color: var(--hud-fg);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 1.5px 1.5px 1px -0.5px rgba(255, 255, 255, 0.6),
+    inset -1.5px -1.5px 1px -0.5px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 -8px 12px -8px rgba(0, 0, 0, 0.28),
+    inset 0 0 10px rgba(255, 255, 255, 0.08);
+  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
+}
+[data-hud-theme="light"] .glass {
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    inset 1.5px 1.5px 1px -0.5px rgba(255, 255, 255, 0.95),
+    inset -1.5px -1.5px 1px -0.5px rgba(255, 255, 255, 0.5),
+    inset 0 -8px 12px -8px rgba(0, 0, 0, 0.08),
+    inset 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+/* Constant film grain over everything (under the HUD). */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Soft lens blur at the frame edges. */
+.edge-blur {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, #000 100%);
+}
+
+/* Teal-to-slate serif title fill. */
+.ink-gradient {
+  background: linear-gradient(100deg, #3f7a5c 0%, #3d6a66 45%, #4b5b66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.light-gradient {
+  background: linear-gradient(100deg, #ffffff 0%, #eef6dc 50%, #cfe58a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.25));
+}
+/* Gradient text is painted only inside its box: pad it so overhanging letters aren't cropped, then pull it back. */
+@layer base {
+  .ink-gradient,
+  .light-gradient {
+    padding: 0.08em 0.16em 0.16em 0.06em;
+    margin: -0.08em -0.16em -0.16em -0.06em;
+  }
+}
+.hud-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Hold orb */
+.hold-orb {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.95),
+    inset 0 0 18px 4px rgba(255, 255, 255, 0.55),
+    0 0 34px 12px rgba(255, 255, 255, 0.55),
+    0 0 90px 40px rgba(255, 255, 255, 0.24);
+}
+
+/* Glass shard (story stats) */
+.shard {
+  -webkit-backdrop-filter: blur(5px) saturate(150%) brightness(1.15);
+  backdrop-filter: blur(5px) saturate(150%) brightness(1.15);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 18%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 14%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.16));
+}
+.shard-edge {
+  filter: drop-shadow(1.5px 0 0 rgba(255, 60, 60, 0.55)) drop-shadow(-1.5px 0 0 rgba(60, 200, 255, 0.55))
+    drop-shadow(0 1px 0 rgba(120, 255, 120, 0.35)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.35));
+}
+
+/* Reduced motion: the story is just its title card. */
+@media (prefers-reduced-motion: reduce) {
+  .story { height: 100svh !important; }
+  .story [data-story-extra] { display: none !important; }
+  .grain-overlay { animation: none; }
+}
+
+/* Loader counter frosted into the ice */
+.frost-count {
+  left: 40px;
+  bottom: 40px;
+  font-size: calc(180 / 1080 * 100svh);
+  opacity: 0.92;
+  filter: url(#frost-text) drop-shadow(0 0 18px rgba(255, 255, 255, 0.45));
+}
+@media (max-width: 767px) {
+  .frost-count {
+    left: max(20px, calc(80 / 1920 * 100svh));
+    bottom: max(32px, env(safe-area-inset-bottom));
+    font-size: calc(110 / 1080 * 100svh);
+  }
+}
+
+html[data-loading] { overflow: hidden; }
+/* Until the ice shader draws its first frame, hold a matching backdrop (no flash of the page). */
+html[data-intro]:not([data-frost]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: radial-gradient(ellipse 120% 100% at 50% 108%, #edf7e0 0%, #cbe8b8 25%, #87b778 52%, #477a4d 78%, #1a3821 100%);
+}
+html.js-motion [data-title-line],
+html.js-motion [data-cue] {
+  opacity: 0;
+}
+
+/* ---------- Atmosphere (light pages) ---------- */
+.atmo-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.6;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -4vh, 0) scale(1.15); }
+  100% { transform: translate3d(-4vw, 5vh, 0) scale(0.95); }
+}
+.atmo-rays {
+  position: absolute;
+  inset: -30%;
+  background: repeating-conic-gradient(from 205deg at 82% 4%, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.85) 1.6deg, rgba(255, 255, 255, 0) 4deg, rgba(255, 255, 255, 0) 8.5deg);
+  filter: blur(16px);
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 82% 4%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 82% 4%, #000 0%, transparent 75%);
+  transform-origin: 82% 4%;
+  animation: rays 14s ease-in-out infinite alternate;
+}
+@keyframes rays {
+  from { transform: rotate(-2.5deg); opacity: 0.4; }
+  to { transform: rotate(2.5deg); opacity: 0.65; }
+}
+
+/* Blur-in reveal target */
+html.js-motion [data-blur] {
+  opacity: 0;
+}
+
+/* Light glass used inside page content (same bevel as the HUD) */
+.glass-card {
+  position: relative;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 10px 40px -12px rgba(30, 60, 40, 0.22),
+    inset 1.5px 1.5px 1px -0.5px rgba(255, 255, 255, 0.95),
+    inset -1.5px -1.5px 1px -0.5px rgba(255, 255, 255, 0.5),
+    inset 0 -10px 16px -10px rgba(30, 60, 40, 0.1);
+}
+.glass-card-dark {
+  position: relative;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 10px 40px -12px rgba(0, 0, 0, 0.5),
+    inset 1.5px 1.5px 1px -0.5px rgba(255, 255, 255, 0.35),
+    inset -1.5px -1.5px 1px -0.5px rgba(255, 255, 255, 0.12),
+    inset 0 -10px 16px -10px rgba(0, 0, 0, 0.35);
+}
+/* Cursor-following glare for tilt cards */
+.glare {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.28), transparent 45%);
+}
+
+/* Floating WhatsApp: soft pulse ring (stopped by the reduced-motion rule) */
+.wa-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  animation: wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes wa-pulse {
+  70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-pulse::after { animation: none; }
+}
+
+/* Heading line masks (MotionRoot): leave room for italic overhangs and descenders, then pull the box back. */
+.split-line-mask {
+  padding: 0.05em 0.12em 0.22em;
+  margin: -0.05em -0.12em -0.22em;
+}

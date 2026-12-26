@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>AI Property Video Production UAE | IDP AI Creative Studio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE: confident studio offer — short, premium, conversion-led
+   IDEA: a film strip of offers — stills go in, motion comes out
+   PICTURE: 9:16 phone-frame video slots (hero reel + four moods)
+   COLOUR+TYPE: existing IDP system — near-black, bone white, lime #b8d82e; Inter Tight + italic serif accent line
+   LAYOUT: alternating dark bands, stacked headline + italic second line, packages grid, WhatsApp on every offer */
+:root{color-scheme:dark;--bg:#111311;--bg2:#161815;--card:#2f3337;--line:#2a2d28;--ink:#ecede6;--mute:#9a9d92;--lime:#b8d82e;--limeInk:#1a1f05;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.eyebrow{color:var(--lime);font-size:14px;letter-spacing:.12em;margin:0 0 18px}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:.95;margin:0;text-wrap:balance;text-transform:uppercase}
+h1{font-size:clamp(44px,8vw,104px)}
+h2{font-size:clamp(38px,6vw,76px)}
+.it{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--lime)}
+.lede{color:var(--mute);font-size:17px;max-width:520px;margin:22px 0 0}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(17,19,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;white-space:nowrap}.logo b{color:var(--lime);font-weight:700}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mute);flex-wrap:wrap}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.lime{background:var(--lime);color:var(--limeInk)}
+.ghost{border-color:#3a3e37;color:var(--ink)}
+.dark{background:var(--limeInk);color:var(--lime)}
+.wa{background:var(--wa);color:#05230f}
+.wa svg,.ghost svg{width:18px;height:18px;flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* hero */
+.hero{padding:clamp(48px,7vw,96px) 0 56px;position:relative}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:48px;align-items:center}
+.metas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.metas b{display:block;color:var(--ink);font-size:20px;font-weight:700}
+.metas b.l{color:var(--lime)}
+/* video slot */
+.vslot{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:
+ radial-gradient(120% 60% at 50% 100%,#3b2a17 0%,transparent 60%),
+ linear-gradient(180deg,#1b2430 0%,#2c2a25 55%,#141411 100%);border:1px solid #33372f;box-shadow:0 30px 80px -30px #000}
+.vslot svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.vslot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vslot .tag{position:absolute;left:12px;top:12px;font-size:12px;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:999px}
+.vslot .snd{position:absolute;left:12px;bottom:12px;font-size:12px;background:rgba(0,0,0,.55);padding:6px 11px;border-radius:999px;border:0;color:var(--ink);cursor:pointer}
+.vslot .play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(236,237,230,.14);backdrop-filter:blur(6px);display:grid;place-items:center}
+.vslot .drop{position:absolute;right:12px;bottom:12px;font-size:11px;color:#c9cbbf;background:rgba(0,0,0,.5);padding:5px 9px;border-radius:8px}
+/* 15s section */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:56px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.stats div{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:26px;color:var(--lime);font-weight:700}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:48px}
+.steps div{padding:28px;border-right:1px solid var(--line)}.steps div:last-child{border:0}
+.steps i{font-style:normal;color:var(--lime);font-size:13px}
+.steps h3{margin:44px 0 8px;font-size:20px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.marq span{display:inline-block;font-size:clamp(22px,3vw,34px);color:#7e8176;animation:m 40s linear infinite}
+.marq em{color:var(--lime);font-style:normal;margin:0 22px}
+@keyframes m{to{transform:translateX(-50%)}}
+/* free preview */
+.free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ticks{list-style:none;padding:0;margin:26px 0;display:grid;gap:10px;font-size:15px}
+.ticks li::before{content:"✓";color:var(--lime);margin-right:10px}
+form{background:var(--card);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:13px;color:var(--mute);display:grid;gap:6px}
+input,select{font:16px "Inter Tight",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #4a4f47;padding:10px 0;min-height:44px}
+input:focus,select:focus,.btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+select option{background:#2f3337}
+.full{grid-column:1/-1}
+.note{font-size:13px;color:var(--mute)}
+#formOut{display:none}
+/* feel */
+.feel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
+.feel figure{margin:0}
+.feel figcaption{padding:14px 2px 0}
+.feel figcaption b{display:block;font-size:19px}
+.feel figcaption span{color:var(--mute);font-size:14px}
+.feel .vslot{border-radius:16px}
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.pack{background:var(--card);border-radius:20px;padding:30px;display:flex;flex-direction:column;position:relative}
+.pack.hot{background:var(--lime);color:var(--limeInk)}
+.pack small{font-size:12px;letter-spacing:.1em;opacity:.8}
+.pack h3{font-size:26px;margin:8px 0 2px}
+.pack .sub{font-size:15px;opacity:.85;margin:0}
+.price{font-size:clamp(40px,4.4vw,54px);font-weight:800;letter-spacing:-.03em;margin:26px 0 0;white-space:nowrap}
+.per{font-size:14px;opacity:.7}
+.pitch{margin:18px 0;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.16);font-size:16px}
+.hot .pitch{border-color:rgba(26,31,5,.25)}
+.pack ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px;font-size:15px;flex:1}
+.pack li::before{content:"✓";margin-right:10px;color:var(--lime)}
+.hot li::before{color:var(--limeInk)}
+.badge{position:absolute;right:22px;top:24px;background:var(--limeInk);color:var(--lime);font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px}
+.pack .row .btn{flex:1;justify-content:center}
+.bund{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.bund div{border:1px solid var(--line);border-radius:18px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.bund h4{margin:0;font-size:22px}
+.bund .p{font-size:30px;font-weight:800;white-space:nowrap;text-align:right}
+.bund .s{color:var(--mute);font-size:14px}
+.save{color:var(--lime);font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+.custom{margin-top:14px;border-radius:20px;padding:30px;background:linear-gradient(110deg,#1d2210,#161815 60%);border:1px solid #3a4419;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.custom h3{margin:0 0 8px;font-size:24px}
+.custom p{margin:0;color:var(--mute);font-size:15px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13px;border:1px solid #3a3e37;border-radius:999px;padding:5px 12px;color:#c9cbbf}
+/* founder */
+.found{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#2a2e27,#151714);border:1px dashed #3d4239;display:grid;place-items:center;color:#6f7368;font-size:14px;text-align:center;padding:20px}
+.cities{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;color:var(--ink)}
+.cities span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle}
+.award{margin-top:26px;display:flex;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
+.award b{color:var(--ink)}
+/* faq */
+.faq{max-width:780px;margin:40px 0 0}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:12px 0 0}
+/* final */
+.final{text-align:left}
+.offplan{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--lime);color:var(--limeInk);padding:26px max(5vw,16px)}
+.offplan b{font-size:clamp(20px,2.4vw,28px)}
+footer{padding:44px 0;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fab svg{width:30px;height:30px}
+.sample{font-size:12px;color:#6f7368;margin-top:10px}
+@media(max-width:900px){
+ .hero .grid,.two,.free,.found{grid-template-columns:1fr}
+ .hero .vslot,.two .vslot{max-width:340px}
+ .packs{grid-template-columns:1fr}
+ .feel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .custom{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .links{width:100%;margin:0 0 10px;gap:16px;font-size:14px}
+ nav .cta{display:none}
+ .metas,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}
+ .bund{grid-template-columns:1fr}
+ form{grid-template-columns:1fr;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){.marq span{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+<meta content="Transform architectural renders into cinematic property marketing videos in 24–48 hours. Architect-led creative production from AED 950." name="description"/><meta content="Your property. Made cinematic. | IDP AI Creative Studio" property="og:title"/><meta content="Architectural expertise. Cinematic property marketing." property="og:description"/><meta content="website" property="og:type"/><meta content="noindex, nofollow" name="robots"/><style>
+:root{--bg:#171914;--bg2:#1d201a;--card:#282c24;--line:#393e33;--ink:#f1f0e9;--mute:#b9bdb0;--lime:#b8d82e;color-scheme:dark}body{font-family:"Inter Tight",Arial,sans-serif}.wrap{max-width:1280px;padding-inline:clamp(20px,6vw,88px)}.preview-banner{padding:7px 18px;background:#b8d82e;color:#151713;text-align:center;font-size:11px;letter-spacing:.04em}nav,.hero,#styles,#studio,section.band:has(.faq){--ink:#171914;--mute:#55594f;--line:#d1d3c9;background:#f1f0e9;color:var(--ink);color-scheme:light}nav{background:#f1f0e9ed}nav .wrap{min-height:74px}.logo{letter-spacing:-.04em}.logo b{color:inherit}nav .cta,.hero .lime{background:#171914;color:#fff}.hero{padding:clamp(60px,8vw,115px) 0}.hero .grid{grid-template-columns:minmax(0,1.6fr) minmax(0,.6fr);gap:clamp(28px,6vw,92px)}h1,h2{font-weight:550;letter-spacing:-.055em;line-height:1.02}h1{font-size:clamp(48px,7.4vw,100px)}h2{font-size:clamp(38px,5.3vw,72px)}.it{color:inherit;letter-spacing:-.035em;line-height:1.04}.eyebrow{font-size:11px;font-weight:600;letter-spacing:.15em}nav .logo,.hero .eyebrow,#styles .eyebrow,#studio .eyebrow,section:has(.faq) .eyebrow{color:#55594f}.hero .lede{max-width:600px;font-size:19px}.hero .ghost{color:#171914;border-color:#a4a89c}.metas b{font-size:18px}.metas b.l{color:inherit}.benefits{background:#e4e5da;color:#171914;padding:20px 0;font-size:13px;font-weight:600}.benefits .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.benefits span{color:#65791d}.band{padding:clamp(56px,8vw,106px) 0}.vslot,.feel .vslot{border-radius:5px;box-shadow:none}.hero .vslot{max-width:310px;width:100%;justify-self:end}.two .vslot{max-width:270px;justify-self:end;width:100%}.steps{border-radius:0;border-width:1px 0}.steps div{padding:24px 24px 32px}.steps h3{margin-top:25px}.free form{border-radius:8px}.feel{gap:12px}.feel figcaption b{font-weight:600}.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pack,.custom,.bund div{border-radius:6px}.pack .badge{position:static;align-self:flex-start;margin-bottom:12px}.pack h3{font-weight:550}.visual-pack{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}.visual-pack .price{margin:0}.visual-pack ul{grid-column:2;grid-row:1/5}.visual-pack .row{grid-column:1/-1}.portrait{border-radius:5px;min-height:220px;background:#dedfd5;color:#55594f;border-color:#aaa}.corporate-note{grid-column:1/-1}.faq{max-width:none}.faq summary{color:#171914}.faq summary:after{color:#526716}.menu{display:none}.concept{background:linear-gradient(155deg,#c6b9a0,#7c7666 55%,#33382f);isolation:isolate}.concept1,.concept5{background:linear-gradient(145deg,#8a9ba8,#3d4c5c 60%,#1d272e)}.concept3{background:linear-gradient(145deg,#d9c9a6,#a48a67 60%,#62523e)}.concept4{background:linear-gradient(145deg,#dadcd3,#979f98 60%,#39433e)}.architecture{position:absolute;inset:14% 10% 18%;display:flex;align-items:end;gap:3%;transform:skewY(-8deg)}.architecture i{flex:1;height:70%;background:repeating-linear-gradient(0deg,#10191466 0 2px,transparent 2px 22px),linear-gradient(90deg,#e6d7b9aa,#544f44aa);border:1px solid #ffffff55;box-shadow:7px 5px 0 #1114}.architecture i:nth-child(2){height:92%}.architecture i:nth-child(3){height:80%}.architecture i:nth-child(4){height:53%}.media-note{position:absolute;bottom:12px;left:10px;right:10px;background:#151713dd;color:white;padding:8px;font-size:11px;border-radius:3px}.tag{color:white}.btn{white-space:normal;text-align:center}.pack .row .btn{flex:initial}.fab{bottom:max(20px,env(safe-area-inset-bottom));}.offplan .btn{background:#171914;color:white}#status,#form-status{color:#dce99a}.found .portrait{aspect-ratio:4/3}.final .row{margin-bottom:20px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #779423;outline-offset:4px}
+@media(max-width:900px){.hero .grid,.two,.free,.found{grid-template-columns:1fr}.hero .vslot,.two .vslot{justify-self:center;max-width:260px}.packs{grid-template-columns:1fr}.visual-pack{display:flex}.feel{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{display:block;margin-left:auto;background:none;border:1px solid #a4a89c;border-radius:5px;padding:8px;color:#171914;font:inherit}.links{display:none;width:100%;order:3;margin:0;padding-bottom:16px}.links.open{display:flex;flex-direction:column}.hero .grid{gap:32px}nav .cta{display:inline-flex;font-size:12px;padding:0 12px;min-height:38px}}@media(max-width:480px){nav .logo{font-size:15px}nav .wrap{gap:10px}nav .cta{display:none}h1{font-size:46px}h2{font-size:39px}.metas{grid-template-columns:1fr 1fr}.benefits span{display:none}.benefits .wrap{display:grid;grid-template-columns:1fr 1fr}.price{font-size:40px}.hero .lede{font-size:17px}.steps div{border-bottom:1px solid var(--line)}.wrap{padding-inline:20px}}
+</style></head>
+<body><div class="preview-banner">DESIGN PREVIEW · Media, contact details and final service terms to be approved before launch.</div>
+<nav><div class="wrap">
+<a class="logo" href="#top">AI Creative Studio · <b>IDP</b></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="menu">Menu ☰</button><div class="links"><a aria-current="page" href="#top">Home</a><a href="#work">Our Work</a><a href="#process">How It Works</a><a href="#packages">Pricing</a><a href="#studio">About</a><a href="#contact">Contact</a></div>
+<a class="btn lime cta" href="#preview">Start a project</a>
+</div></nav>
+<!-- HERO -->
+<main><header class="hero" id="top"><div class="wrap grid">
+<div>
+<p class="eyebrow">PROPERTY MARKETING FILMS · UAE &amp; GCC</p>
+<h1>Your property.<span class="it">Made cinematic.</span></h1>
+<p class="lede">Transform your architectural renders into professionally crafted property marketing videos in 24–48 hours. No on-site filming crew. No complex production.</p>
+<div class="row" style="margin-top:30px"><a class="btn lime" href="#packages">Create my property video <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#work">View examples</a></div>
+<div class="metas"><div><b>24–48h</b>Standard video delivery</div><div><b>From AED 950</b>Per project</div><div><b>Architect-led</b>Creative production</div></div>
+</div>
+<div class="vslot" data-key="hero" data-label="Showreel · 9:16"></div>
+</div></header><div class="benefits"><div class="wrap">Save time <span>✳</span> Reduce production costs <span>✳</span> Respect the architecture <span>✳</span> Ready-to-publish content</div></div><section class="band" id="work"><div class="wrap two">
+<div>
+<p class="eyebrow">THE DIFFERENCE · 15-SECOND DEMONSTRATION</p>
+<h2>From still images.<span class="it">To cinematic experiences.</span></h2>
+<p class="lede">See how existing architectural visuals can become a cinematic property marketing experience through directed movement, atmosphere, music and editing.</p>
+<div class="stats">
+<div><b>9:16</b>Reels · TikTok · Shorts</div>
+<div><b>24h</b>Standard turnaround</div>
+<div><b>5+</b>Renders in</div>
+<div><b>0</b>Cameras on site</div>
+</div>
+</div>
+<div class="vslot" data-key="reel15" data-label="15s · made from photos" data-sound="1"></div>
+</div></section><section class="band alt" id="process"><div class="wrap">
+<p class="eyebrow">How it works</p>
+<h2>From images to film.<span class="it">In three simple steps.</span></h2>
+<div class="steps">
+<div><i>Step one</i><h3>Share your images</h3><p>Five or more high-resolution exterior or interior images, by WhatsApp or link.</p></div>
+<div><i>Step two</i><h3>Choose your style</h3><p>Choose one of four cinematic directions below, or describe your own.</p></div>
+<div><i>Step three</i><h3>Receive your video</h3><p>Your finished reel lands in 24–48 hours, sized and ready to publish.</p></div>
+</div>
+<p class="note" style="margin-top:16px">✓ One revision included with every reel.</p>
+</div></section><section class="band" id="preview"><div class="wrap free">
+<div>
+<p class="eyebrow">COMPLIMENTARY PREVIEW · ONE PER COMPANY</p>
+<h2>See your own project.<span class="it">In motion. For free.</span></h2>
+<p class="lede">Share one architectural render and discover how your project could look in motion. Receive a complimentary 10-second watermarked preview within 48 hours.</p>
+<ul class="ticks">
+<li>A 10-second teaser with a light studio watermark</li>
+<li>One free teaser per company</li>
+<li>Delivered on WhatsApp within 48 hours</li>
+</ul>
+<a class="btn ghost" data-wa="Hi, I'd like my free 10-second teaser.">WA_ICON Ask on WhatsApp</a>
+</div>
+<form id="teaser">
+<label>Name<input autocomplete="name" id="fName" required=""/></label>
+<label>Company<input autocomplete="organization" id="fCo"/></label>
+<label>WhatsApp number<input autocomplete="tel" id="fTel" placeholder="+971" required="" type="tel"/></label>
+<label>Project type<select id="fType"><option>Residential tower</option><option>Villa / townhouse</option><option>Hospitality</option><option>Mixed-use</option><option>Commercial</option><option>Educational</option></select></label>
+<label class="full">Project image link<input id="fLink" placeholder="Project image link" required=""/></label>
+<div class="full row"><button class="btn lime" type="submit">Continue to WhatsApp ↗</button></div>
+<a class="btn wa full" id="formOut" rel="noopener" target="_blank">WA_ICON Send request on WhatsApp</a>
+<p class="note full" style="margin:0">This form prepares a WhatsApp message. Your request is sent only when you send that message. Share only images you have permission to use.</p>
+<p class="note full" id="form-status" role="status"></p></form>
+</div></section><section class="band alt" id="styles"><div class="wrap">
+<div class="row" style="justify-content:space-between;align-items:end">
+<div><p class="eyebrow">Creative direction</p><h2>Choose your style.<span class="it">Every property has its own character.</span></h2></div>
+<p class="note" style="max-width:300px">Four signature directions. Or tell us the feeling you want and we'll direct it.</p>
+</div>
+<div class="feel">
+<figure><div class="vslot" data-key="quiet" data-label="Quiet Luxury"></div><figcaption><b>Signature Luxury</b><span>Refined movement, sophisticated light and elegant details.</span></figcaption></figure>
+<figure><div class="vslot" data-key="desert" data-label="Golden Dune"></div><figcaption><b>Contemporary GCC</b><span>Natural materials, warm sunlight and regional character.</span></figcaption></figure>
+<figure><div class="vslot" data-key="form" data-label="Pure Form"></div><figcaption><b>Architectural Focus</b><span>Precise geometry and movement that celebrates the design.</span></figcaption></figure>
+<figure><div class="vslot" data-key="night" data-label="Night Cinema"></div><figcaption><b>Cinematic Atmosphere</b><span>Rich atmosphere and expressive cinematic storytelling.</span></figcaption></figure>
+</div>
+</div></section><section class="band" id="packages"><div class="wrap">
+<p class="eyebrow">Packages</p>
+<h2>Flexible packages.<span class="it">Greater value at scale.</span></h2>
+<p class="lede">Choose a single property video or scale your marketing content with multi-project packages. Pay once, with no subscription required for standard reels.</p>
+<div class="packs">
+<article class="pack">
+<small>PACK 01 · FOR LISTINGS</small><h3>Property Reel</h3>
+<p class="price">AED 950</p><span class="per">per project</span>
+<p class="pitch">Your renders turned into a finished vertical clip, ready to post.</p>
+<ul><li>Cinematic property reel for social media</li><li>20–25 second vertical clip</li><li>Made from 5 or more existing renders</li><li>Design-sensitive production and review</li><li>Music and sound design</li><li>Delivered in 24 hours</li><li>One revision</li></ul>
+<div class="row"><a class="btn lime" data-wa="Hi, I'd like to order a Render Reel (AED 950).">Order Property Reel</a><a aria-label="Ask about Render Reel on WhatsApp" class="btn ghost" data-wa="Hi, I have a question about the Render Reel package.">WA_ICON</a></div>
+</article>
+<article class="pack hot">
+<span class="badge">For campaigns</span>
+<small>PACK 02 · COMPLETE SET</small><h3>Signature Property Reel</h3>
+<p class="price">AED 1,450</p><span class="per">per project</span>
+<p class="pitch">One reel, every format, with your brand and a voice.</p>
+<ul><li>Branding and campaign-ready format</li><li>Everything in Render Reel</li><li>Up to 30 seconds, vertical or widescreen (confirm format on order)</li><li>Arabic or English voice-over</li><li>Logo, project name and contact end card</li><li>Delivered in 48 hours</li><li>One revision</li></ul>
+<div class="row"><a class="btn dark" data-wa="Hi, I'd like to order Render Reel Plus (AED 1,450).">Order Signature Reel</a><a aria-label="Ask about Render Reel Plus on WhatsApp" class="btn wa" data-wa="Hi, I have a question about Render Reel Plus.">WA_ICON</a></div>
+</article>
+
+</div>
+<div class="bund">
+<div><h4>5 Render Reels</h4><span class="p">AED 3,750</span><span class="s">AED 750 each. Paid once, use within 60 days.</span><span class="save">Save AED 1,000</span>
+<a class="btn ghost" data-wa="Hi, I'd like the 5 Render Reels bundle (AED 3,750)." style="grid-column:1/-1;justify-self:start;margin-top:10px">WA_ICON Get the 5-reel bundle</a></div>
+<div><h4>10 Render Reels</h4><span class="p">AED 6,900</span><span class="s">AED 690 each. Paid once, use within 60 days.</span><span class="save">Save AED 2,600</span>
+<a class="btn ghost" data-wa="Hi, I'd like the 10 Render Reels bundle (AED 6,900)." style="grid-column:1/-1;justify-self:start;margin-top:10px">WA_ICON Get the 10-reel bundle</a></div>
+</div><article class="pack visual-pack">
+<small>ADDITIONAL SERVICE · IMAGE PLUS 1</small><h3>Architectural Visualisation</h3>
+<p class="price">AED 1,500</p><span class="per">per project</span>
+<p class="pitch">Photoreal images made from your plans, sketches or model views.</p>
+<ul><li>6 photoreal renders, exterior or interior</li><li>Architect-checked against your drawings</li><li>Culturally accurate people where needed</li><li>High-resolution files for print and web</li><li>Delivered in 24 hours</li><li>One revision</li></ul>
+<div class="row"><a class="btn lime" data-wa="Hi, I'd like Image Plus 1 (AED 1,500). I'll send my drawings.">Send your drawings</a><a aria-label="Ask about Image Plus 1 on WhatsApp" class="btn ghost" data-wa="Hi, I have a question about Image Plus 1.">WA_ICON</a></div>
+</article>
+<div class="custom">
+<div>
+<h3>Planning a larger property campaign?</h3>
+<p>Extended launch films, off-plan campaigns, masterplan fly-throughs and multilingual storytelling. Share your brief and we will tailor the scope, schedule and pricing.</p>
+<div class="chips"><span>Launch films 60s+</span><span>Masterplan fly-throughs</span><span>Arabic · English · French VO</span><span>Monthly content retainers</span></div>
+</div>
+<a class="btn wa" data-wa="Hi IDP AI Studio, I need a custom package. Here's my brief:">WA_ICON Build my package</a>
+</div>
+<p class="sample">Final scope, VAT treatment, delivery start time and usage rights confirmed before order. Bundle savings compared with the AED 950 single reel.</p>
+</div></section><section class="band alt" id="studio"><div class="wrap found">
+<div class="portrait">Approved studio leadership photograph pending</div>
+<div>
+<p class="eyebrow">A word from the studio</p>
+<h2>Creativity meets architecture.<span class="it">London roots. GCC reach.</span></h2>
+<p class="lede" style="max-width:600px">The AI-powered creative division of IDP Engineering Consultancy brings architectural understanding, creative direction and advanced production technology together. We focus on design intent, material character and spatial storytelling to create compelling property marketing content.</p>
+
+
+</div>
+<p class="note corporate-note"><a href="https://aistudio.idp-int.com/">Discover our studio ↗</a> · Corporate credentials and office locations pending confirmation.</p></div></section><section class="band"><div class="wrap">
+<p class="eyebrow">Before you order</p>
+<h2>Your questions.<span class="it">Answered.</span></h2>
+<div class="faq">
+<details open=""><summary>Do I need to arrange a video shoot?</summary><p>No. We work entirely from the renders you already have. Five or more high-resolution images give the best result.</p></details>
+<details><summary>Will you change my design?</summary><p>Our process aims to preserve approved design intent, materials and proportions. AI-assisted motion is reviewed against the supplied references.</p></details>
+<details><summary>How fast is delivery, and in which formats?</summary><p>Property Reel is offered in 24 hours in vertical 9:16 format. Signature Property Reel is offered in 48 hours, up to 30 seconds; confirm the required format on order.</p></details>
+<details><summary>How do the 5 and 10 reel bundles work?</summary><p>Pay once, then use your reels on any projects within 60 days. There's no subscription.</p></details>
+<details><summary>Is a revision included?</summary><p>Yes, one round of revisions is included with every package.</p></details>
+<details><summary>Can I use property photographs?</summary><p>Send your photographs for a suitability review before ordering. The standard workflow is based on architectural renders.</p></details><details><summary>Can I request a longer campaign film?</summary><p>Yes. Custom films, launch campaigns and multilingual voice-over can be quoted separately.</p></details><details><summary>Are taxes and usage rights included?</summary><p>VAT treatment, usage rights and final scope will be confirmed before purchase.</p></details></div>
+</div></section><section class="band alt final" id="contact"><div class="wrap">
+<h2>Ready to move?<span class="it">Give your project a cinematic presence.</span></h2>
+<p class="lede">Share your images and your vision. Our studio will help you choose the right creative production for your project.</p>
+<div class="row" style="margin-top:28px"><a class="btn lime" href="#preview">Start my project ↗</a><a class="btn wa" data-wa="Hi IDP AI Studio, I'd like to talk about a project.">WA_ICON Chat on WhatsApp</a></div>
+<p class="note" style="margin-top:14px">WhatsApp: <span id="waText"></span> · We reply in English and Arabic.</p>
+<p hidden="" id="status" role="status"></p></div></section><div class="offplan"><b>Launching an off-plan project?</b><a class="btn dark" data-wa="Hi, I'm launching an off-plan project and need a launch film.">Plan my launch film →</a></div></main>
+
+<!-- 15 SECONDS -->
+
+<!-- 3 STEPS -->
+
+<!-- FREE PREVIEW -->
+
+<!-- CHOOSE THE FEEL -->
+
+<!-- PACKAGES -->
+
+<!-- FOUNDER -->
+
+<!-- FAQ -->
+
+<!-- FINAL CTA -->
+
+
+<footer><div class="wrap"><div><span class="logo">IDP · AI Creative Studio</span><br/>Architectural visualisation, cinematic property films and creative marketing.<br/><a href="https://aistudio.idp-int.com/#projects">Explore existing projects ↗</a></div><div>© 2026 IDP AI Creative Studio.<br/>Privacy policy and service terms pending approval.<br/>Private client previews are not for redistribution.</div></div></footer>
+<a aria-label="Chat on WhatsApp" class="fab" data-wa="Hi IDP AI Studio!">WA_ICON</a>
+
+<script>
+const CONFIG={whatsapp:'',videos:{hero:'',reel15:'',quiet:'',desert:'',form:'',night:''},posters:{}};
+const valid=/^[1-9][0-9]{7,14}$/.test(CONFIG.whatsapp);
+const wa=m=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
+const icon='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11a8 8 0 0 1-11 7.4L4 20l1.6-4.7A8 8 0 1 1 20 11Z"/><path d="m9 8 1 3 3 3 3 1"/></svg>';
+function unavailable(){document.getElementById('status').textContent='Preview mode: studio WhatsApp number must be configured before inquiries can be sent.';document.getElementById('status').hidden=false;}
+document.querySelectorAll('[data-wa],#formOut').forEach(a=>{a.innerHTML=a.innerHTML.replaceAll('WA_ICON',icon);if(valid&&a.dataset.wa){a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener';}else if(a.dataset.wa){a.href='#contact';a.addEventListener('click',unavailable);}});
+document.getElementById('waText').textContent=valid?'+'+CONFIG.whatsapp:'Contact number pending configuration';
+const menu=document.querySelector('.menu');menu.addEventListener('click',()=>{let open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));document.querySelector('.links').classList.toggle('open',!open)});document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');document.querySelector('.links').classList.remove('open')}));
+document.querySelectorAll('.vslot').forEach((slot,i)=>{const key=slot.dataset.key;const src=CONFIG.videos[key];if(src){const v=document.createElement('video');v.src=src;v.controls=true;v.playsInline=true;v.preload='none';if(CONFIG.posters[key])v.poster=CONFIG.posters[key];slot.append(v);}else{slot.classList.add('concept','concept'+i);slot.innerHTML='<div class="architecture" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="tag">'+slot.dataset.label+'</span><span class="media-note">Illustrative placeholder · approved film pending</span>';}});
+const f=document.getElementById('teaser');f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const v=id=>document.getElementById(id).value.trim();const m=['Free preview request','Name: '+v('fName'),'Company: '+v('fCo'),'WhatsApp: '+v('fTel'),'Project: '+v('fType'),'Image link: '+v('fLink')].join('\n');if(valid){const out=document.getElementById('formOut');out.href=wa(m);out.style.display='inline-flex';out.focus();}else{document.getElementById('form-status').textContent='Preview only: no request sent. Configure the studio WhatsApp number to enable submission.';}});
+</script></body>
+</html>

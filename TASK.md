@@ -1,0 +1,49 @@
+# Task / Change Log
+
+- Scaffolded Next.js 16.4.6 + React 19.3 + Tailwind 4.3 + TypeScript (App Router, src/).
+- Installed GSAP 3.15, @gsap/react, Lenis, clsx, tailwind-merge, lucide-react (no Supabase).
+- Enabled static export (`output: "export"`, trailingSlash, unoptimized images); build outputs `out/`.
+- Installed skills from skills.sh: frontend-design, ui-ux-pro-max, impeccable, gsap-*, seo, ponytail, caveman.
+- Moved client reference files to `docs/reference/`.
+- Added CLAUDE.md and docs/01–09 (brief, pricing, sitemap, copy deck, design, WhatsApp/forms, SEO, build plan, open questions).
+- Added design tokens (ivory/ink/lime), Inter Tight + Instrument Serif, fluid type scale in globals.css.
+- Added config files: site, packages (single price source + WhatsApp messages), projects, content, phone-countries.
+- Added Lenis smooth scroll synced to GSAP; every route starts at top, `/#section` links land under the header.
+- Added site-wide GSAP reveals (SplitText line masks, batched fades) with reduced-motion fallback.
+- Added header (active state, hide-on-scroll, animated mobile menu), footer with WebNxt credit, floating WhatsApp.
+- Built Home: hero showreel, proof marquee, pinned before/after wipe, services, pinned process, free preview form, styles, pricing, campaigns, selected projects, studio, FAQ, final CTA.
+- Built Projects: category filter with GSAP Flip, film modal (Esc, focus trap), CTA band.
+- Built Contact: quick actions, enquiry form → WhatsApp or email, next steps, offices, mini FAQ.
+- Forms: name strips digits, phone digits-only with exact length per country, honeypot, honest success state.
+- Added generated SVG poster art as stand-in until client supplies posters/videos (MEDIA + poster/video slots in config).
+- Added per-page metadata, static OG images, JSON-LD (Organization, ProfessionalService, WebSite, Service/Offer, FAQPage, BreadcrumbList).
+- Added sitemap.xml, robots.txt, branded 404, SVG favicon, `.htaccess` (HTTPS, trailing slash, 404, headers, caching), `vercel.json`, `.env.example`.
+- Added docs/10-DESIGN-UPGRADE-PROMPT.md: the Awwwards clone prompt rewritten for this site (match the 70/20/10 inspiration systems, keep IDP brand).
+- Installed Playwright (dev dependency) + headless Chromium for recon/verification.
+- Added generated 3D architectural film (three.js, `src/lib/arch-film.ts` + `ArchFilm`): hero reel (tower/villa/city/resort cuts), before/after (clay still vs graded film), project modal. SVG posters stay as fallback; client media slots still take priority.
+- ESLint now ignores `.claude/**` and `design-audit/**` (vendored skill scripts).
+- docs/10 prompt updated: Playwright is preinstalled, footage is generated in code, no stock footage.
+- Copied all client media from aistudio.idp-int.com into `public/media/` (22 project films + posters, 6 category images, studio/award images, IDP Ai mark) and favicons into `src/app/`; removed the placeholder SVG icon.
+- Wired real media: hero reel of 4 project films, before/after (Villa 5BHK), project hover previews + modal films, What We Make / Styles / Campaigns images, Studio team photo, logo mark in header.
+- docs/03, docs/09, docs/10 updated for the client media (watermark + Millennium Hotel disclaimer flagged for the client).
+- Immersive revamp (zero.university-style, simplified, no draw-a-zero): global glass HUD replaces header + floating WhatsApp (logo button, 0H–48H scroll ruler, REC timecode pill, bottom bar with free-preview pill, WhatsApp orb, "Start a project", frosted menu).
+- Site-wide animated film grain; glass bevel `.glass` utility.
+- Home opener is now `Story`: frosted-ice WebGL loader (counter to 99, melts away, once per session) → scroll-scrubbed chapters: title card, still render → film, glass fact shards, "Architects first", project fly-through, hold-to-play orb opening a project film. Replaces Hero, ProofStrip, BeforeAfter (files kept, unused).
+- Fonts added: Geist Mono (HUD labels), Pinyon Script (swash capitals).
+- Projects + Contact + 404 restyled to match the immersive Home: mint "Atmosphere" sky (drifting light, slow rays), swash serif titles (`SwashTitle`), blur-in reveals (`[data-blur]`), light/dark glass cards.
+- Projects: floating poster cloud hero that flies past on scroll, glass filter pill, tilt + glare cards with blur-up reveal; CTA band restyled.
+- Contact: glass tilt cards (WhatsApp orb), glass form panel, offices over a dimmed Dubai film, FAQ in glass.
+- Every route now fades in from a blur (`src/app/template.tsx`).
+- 2026-12-02: Workspace split — this site now lives in `website/`; the Phase B landing page is a separate project/repo in `../landing/`.
+- 2026-12-02: Requirements audit vs client email. Header now shows Home · Projects · Contact Us at all sizes (glass pill, active state); ruler moved under it (lg+), REC pill hidden on mobile.
+- Hero title card: added plain subline (who we are, what we deliver, 24–48h, from AED 950) + "See packages & prices" / "Get a free 10-second preview" CTAs; title uses autoAlpha so hidden CTAs aren't clickable.
+- Property Reel Plus: added missing PDF line "Branding and campaign-ready format" (packages.ts, same in landing). Studio CTA "Meet the studio" → "Talk to the studio".
+- 2026-12-02: Floating WhatsApp button bottom-right on every page, always visible (icon on phones, "Chat on WhatsApp" pill from md up, soft pulse). Replaces the small orb in the HUD bar; sits above the bottom bar on phones and hides only while the menu is open.
+- 2026-12-02: Floating WhatsApp is now icon-only and larger (64px phones / 72px desktop, white logo on WhatsApp green). Free-preview pill in the HUD no longer wraps on phones.
+- 2026-12-07: Client round 2: WhatsApp number live (+971 54 779 8577); Styles rebuilt as six playable silent clips with the client's names; home intro film is Azaiba and hold-to-play uses the 20–25s glimpses (`public/media/glimpses`); image-link field removed from the preview form; swash capitals removed and heading masks padded so no letters are cropped.
+- 2026-12-07: Removed the REC timecode (top bar, 404, old hero) and the 0H–48H scroll ruler.
+- 2026-12-07: Fixed the home "Still render" frame jumping to the left edge mid-scroll; it now expands evenly from the centre.
+- 2026-12-07: Style and "hold to play" clips now carry the client's original video streams (about 10 Mbps, no re-encode; Dynamic Space Transition is cut, so re-encoded near-lossless). "Hold to play" screen shows the Azaiba render behind the orb.
+- 2026-12-08: Package facts synced with the landing (client PDF 08.12.2026): reels are vertical & landscape, 24–48 hours for both, music line removed, free preview is vertical only. Packages, FAQ and intro price line updated.
+- 2026-12-26: Site scan + fixes (no design change). Phone field no longer truncates a pasted formatted number ("+971 50 123 4567" lost its last digit to maxLength). "What we make" cards use SmartLink so /#pricing and /#campaigns land under the header like every other section link. `.htaccess`: 1-year immutable cache only for hashed js/css/fonts; /media, /og and icons now cache 7 days so replaced files show up. Added `scripts/fix-export-segments.mjs` (npm postbuild): on Windows builds Next's export writes prefetch files as `__next.contact/__PAGE__.txt` instead of `__next.contact.__PAGE__.txt`, causing 404s on every page; the script renames them (no-op on macOS/Linux).
+- 2026-12-26: Revised packages PDF (client). Property Reel: AED 950 shown as "Special launch offer" with regular AED 1,750 struck through. Property Reel Plus: AED 1,450 → AED 2,250. Concept Visuals Packs 03–04 removed everywhere (pricing, schema, contact form service list, FAQ, meta description); Campaigns section now opens with what a launch campaign includes (hero film, cutdowns, stills, from Packs 05–06) + "Talk through your launch" WhatsApp; "What we make" card 02 is now Reel Bundles (from AED 3,750). Landing page (separate repo) still needs the same changes.
